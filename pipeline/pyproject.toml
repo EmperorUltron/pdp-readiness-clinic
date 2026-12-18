@@ -1,0 +1,13 @@
+[project]
+name = "pdpdraft"
+version = "0.1.0"
+description = "Retrieval-grounded drafting of PP 33/2026 compliance documents for small clinics, with citation validation."
+requires-python = ">=3.10"
+dependencies = ["anthropic>=2.22", "pydantic>=2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

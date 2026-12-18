@@ -14,7 +14,7 @@ flowchart LR
 - Static single-file site, no backend, no build step. Quiz answers never leave the device (a privacy promise that is also a selling point).
 - Scoring is a pure module (`src/scoring.js`) with unit tests.
 
-## Next (v2, planned): retrieval-grounded document drafting
+## v2 (built, in [`pipeline/`](../pipeline/)): retrieval-grounded document drafting
 ```mermaid
 flowchart LR
   I[Intake form JSON] --> R[Retriever over PP 33/2026 articles + template clauses]
@@ -23,4 +23,4 @@ flowchart LR
   V --> H[Human review queue]
   H --> O[Final documents]
 ```
-Planned evaluation: citation accuracy on a hand-labelled set of fictional clinics, and reviewer edit distance per section, to measure how much human time the pipeline actually saves.
+Evaluated offline: retrieval recall against hand-checked gold articles (with held-out paraphrases) and validator fault injection. Still to measure: live drafting quality and reviewer edits per section, to see how much human time the pipeline actually saves.

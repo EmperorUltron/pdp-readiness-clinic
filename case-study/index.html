@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PDP readiness case study</title>
-<meta name="claude:search" content="A one-page product case study about building a data-protection readiness check for small Indonesian clinics. It walks through opportunity research, regulation analysis, a weighted quiz, email deliverability and a planned AI drafting pipeline. Teal and white layout with a sample score card, step rows and key figures, like a portfolio project page.">
+<meta name="claude:search" content="A one-page product case study about building a data-protection readiness check for small Indonesian clinics. It walks through opportunity research, regulation analysis, a weighted quiz, email deliverability and a retrieval-grounded AI drafting pipeline with evaluation results. Teal and white layout with a sample score card, step rows and key figures, like a portfolio project page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -56,11 +56,11 @@ ol.steps,ul{padding:0;margin:0}
 .flow span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14.5px;font-weight:600}
 .flow em{font-style:normal;color:var(--muted)}
 .flow .ai{border-color:var(--teal)}
-.pending{border:2px dashed var(--line);border-radius:14px;padding:22px}
+.row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 14px}.row2 div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.row2 strong{display:block;font-size:24px;font-weight:800;color:var(--teal);line-height:1.1}.pending{border:2px dashed var(--line);border-radius:14px;padding:22px}
 .foot{background:var(--band);color:#fff}
 .foot a{color:#fff}
 @media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.steps,.row2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -105,11 +105,11 @@ ol.steps,ul{padding:0;margin:0}
       <ul class="dec" id="dec"></ul>
     </div>
     <div>
-      <h2>Where AI fits, now and next</h2>
-      <p>Today an LLM agent drafts research, cross-checks secondary sources and fills templates. I verify every legal citation by hand against the primary text before anything reaches a clinic.</p>
-      <p><strong>Next build:</strong> a retrieval-grounded drafting pipeline that turns the intake form into cited drafts and validates each citation before human review.</p>
-      <div class="flow"><span>Intake form</span><em>→</em><span class="ai">Retrieve articles + clauses</span><em>→</em><span class="ai">LLM drafts with citations</span><em>→</em><span class="ai">Citation check</span><em>→</em><span>Human review</span></div>
-      <p class="muted">Planned metrics: citation accuracy on a labelled set of fictional clinics, and reviewer edits per section.</p>
+      <h2>The AI drafting pipeline</h2>
+      <p>The manual loop is now code: a clinic's intake form goes in, and a review packet comes out in which every clause cites the article it rests on.</p>
+      <div class="flow"><span>Intake form</span><em>→</em><span class="ai">BM25 over 225 articles</span><em>→</em><span class="ai">Claude drafts, one citation per clause</span><em>→</em><span class="ai">Citation validator</span><em>→</em><span>Human review</span></div>
+      <div class="row2" id="ai"></div>
+      <p class="muted small">Offline evaluation on 24 sections with hand-checked gold articles, plus held-out paraphrases. Live drafting metrics follow after the first paid-API run.</p>
     </div>
   </div>
 </section>
@@ -125,7 +125,7 @@ ol.steps,ul{padding:0;margin:0}
     </div>
     <div>
       <h2>Skills shown</h2>
-      <p>Market research with weighted scoring · reading and applying primary legal text · product scoping under a hard budget · front-end build with tested scoring logic · email infrastructure (SPF, DKIM, DMARC) · compliance documentation · LLM-assisted workflows with human verification.</p>
+      <p>Market research with weighted scoring · reading and applying primary legal text · product scoping under a hard budget · front-end build with tested scoring logic · email infrastructure (SPF, DKIM, DMARC) · compliance documentation · retrieval and evaluation design (BM25, ablations, held-out queries, fault injection) · LLM structured outputs with Claude · Python testing.</p>
     </div>
   </div>
 </section>
@@ -143,11 +143,14 @@ ol.steps,ul{padding:0;margin:0}
   const col=v=>v>=80?"#15803d":v>=50?"#b45309":"#b42318";
   document.getElementById("areas").innerHTML=areas.map(([n,v])=>`<div class="row"><span>${n}</span><b>${v}</b><div class="bar"><i style="width:${v}%;background:${col(v)}"></i></div></div>`).join("");
 
-  const figs=[["8 → 1","business ideas scored on a weighted rubric with hard gates"],["220 KB","of primary regulation text read; 2 secondary-source errors corrected"],["15 · 5","quiz questions across five areas, weighted by regulatory impact"],["9.6/10","mail-tester score on a brand-new domain"],["6 + 1","compliance documents plus a one-page owner summary"],["8","unit tests on the scoring logic"],["0","quiz answers stored on any server"],["< US$10","cash spent: one .com domain"]];
+  const figs=[["8 → 1","business ideas scored on a weighted rubric with hard gates"],["220 KB","of primary regulation text read; 2 secondary-source errors corrected"],["15 · 5","quiz questions across five areas, weighted by regulatory impact"],["9.6/10","mail-tester score on a brand-new domain"],["6 + 1","compliance documents plus a one-page owner summary"],["24","automated tests across the quiz and the AI pipeline"],["0","quiz answers stored on any server"],["< US$10","cash spent: one .com domain"]];
   document.getElementById("figs").innerHTML=figs.map(([a,b])=>`<div><strong>${a}</strong><span class="muted">${b}</span></div>`).join("");
 
   const steps=[["Pick the problem","Scanned regulation-driven document problems and scored 8 candidates. Durability and capital were hard gates."],["Read the law","Verified every claim against the full PP 33/2026 text. Corrected the DPO and DPIA facts that summaries got wrong."],["Ship the quiz","Single-file site, 15 weighted questions, instant report and print-to-PDF. Runs entirely in the browser."],["Make email land","Domain mailbox, SPF, DKIM, DMARC, a blocklist fix and a four-day warm-up before any cold email."],["Package the service","Six templates mapped to articles, intake form, proposal, meeting kit and a documented legitimate-interest basis for outreach."]];
   document.getElementById("steps").innerHTML=steps.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join("");
+
+  const ai=[["0.54 → 0.83","retrieval recall@5 after bridging lay and legal vocabulary (held-out: 0.38 → 0.67)"],["100%","fabricated, ungrounded or missing citations caught in fault-injection tests"],["97%","wrong-but-real citations caught; 1 false error in 212 clean clauses"]];
+  document.getElementById("ai").innerHTML=ai.map(([a,b])=>`<div><strong>${a}</strong><span class="muted small">${b}</span></div>`).join("");
 
   const dec=[["Validate before automating","A quiz costs almost nothing; an AI pipeline is worth building only once clinics pay."],["“Don’t know” scores zero","An undocumented control cannot be proven, so it counts as a gap and is labelled as such."],["Trust over fear","The supervisory agency did not exist yet, so the pitch is patient trust and proof of compliance, not fines."],["Privacy by design","Quiz answers never leave the device. For a privacy product, that promise is part of the pitch."],["Honest limits","Administrative help, not legal advice. Uncertain obligations are shown as uncertain."]];
   document.getElementById("dec").innerHTML=dec.map(([t,d])=>`<li><h3>${t}</h3><p class="muted" style="margin:0">${d}</p></li>`).join("");

@@ -1,0 +1,6 @@
+{"clinic_name": "Klinik Gigi Senyum Contoh (fiktif)", "city": "Kota Contoh", "clinic_type": "klinik gigi", "staff_count": 5, "branches": 1,
+ "services": ["gigi", "ortodonti", "foto rontgen gigi"],
+ "vendors": [{"role": "aplikasi janji temu dan rekam medis", "name": "DentApp-Contoh", "storage_country": "Singapura", "has_agreement": true},
+             {"role": "cadangan cloud", "name": "Cloud-Contoh", "storage_country": "Amerika Serikat", "has_agreement": false}],
+ "whatsapp_reminders": true, "marketing_messages": true, "cctv": false, "child_patients": true, "national_insurance": false,
+ "data_contact": "manajer klinik"}

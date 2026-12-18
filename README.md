@@ -21,7 +21,8 @@ Indonesia's Personal Data Protection Law gets its implementing regulation, **PP 
 | [Scoring module + tests](src/scoring.js) | Pure function shared by browser and Node; 8 unit tests for edge cases (incomplete quiz, all "don't know", weights) |
 | [Email deliverability](docs/03-email-deliverability.md) | SPF/DKIM/DMARC, blocklist fix, warm-up; mail-tester 9.6/10 on a new domain |
 | [Document pack](samples/README.md) | 6 compliance documents mapped to specific articles; structure and fictional sample published |
-| [Architecture](docs/04-architecture.md) | Current flow and the planned retrieval-grounded drafting pipeline |
+| [Architecture](docs/04-architecture.md) | How the pieces connect, today and in the AI pipeline |
+| [**AI drafting pipeline**](pipeline/) | Python: BM25 over 225 parsed articles, Claude structured-output drafting with a citation on every clause, citation validator, review packet; retrieval and fault-injection evals, 16 tests |
 
 ## Key decisions and why
 - **Validate before building the AI pipeline.** A static page and a quiz cost almost nothing; a drafting pipeline only makes sense once clinics actually pay.
@@ -32,13 +33,17 @@ Indonesia's Personal Data Protection Law gets its implementing regulation, **PP 
 - **Honest about limits.** Administrative help, not legal advice; the uncertain DPO obligation is shown as uncertain.
 
 ## AI in the workflow
-- Research, regulation cross-checking and first drafts were produced with an LLM agent (Claude), then verified by hand against the primary text. Every article cited in the product was checked.
-- **Next:** turn the manual "intake form → template → draft → review" loop into a retrieval-grounded pipeline with citation validation and an evaluation set (see [architecture](docs/04-architecture.md)).
+- Research, regulation cross-checking and first drafts were produced with an LLM agent (Claude), then verified by hand against the primary text.
+- **[pdpdraft](pipeline/)** turns that manual loop into a pipeline: intake form → retrieval over the regulation → Claude drafts each section with a citation per clause → validator → human review packet.
+  - Retrieval recall@5 rose from **0.54 to 0.83** (held-out paraphrases: 0.38 to 0.67) by fixing the lay-vs-legal vocabulary gap.
+  - The validator catches **100%** of fabricated, ungrounded or missing citations and **97%** of wrong-but-real citations in fault-injection tests, with 1 false error in 212 clean clauses.
+  - LLM drafting is wired and tested against a mocked client; live-run metrics will be published after the first run.
 
 ## Run it
 ```bash
 npm test                     # 8 unit tests, Node 18+
 npx serve .                  # then open /demo/ (ES modules need a local server)
+cd pipeline && pip install -e ".[dev]" && pytest   # 16 tests for the AI pipeline
 ```
 
 ## Results

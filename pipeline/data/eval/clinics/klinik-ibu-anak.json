@@ -1,0 +1,6 @@
+{"clinic_name": "Klinik Ibu dan Anak Contoh (fiktif)", "city": "Kabupaten Contoh", "clinic_type": "klinik utama", "staff_count": 24, "branches": 2,
+ "services": ["kebidanan", "anak", "imunisasi", "USG"],
+ "vendors": [{"role": "aplikasi rekam medis elektronik", "name": "RME-Lain", "storage_country": "Indonesia", "has_agreement": true},
+             {"role": "pengingat imunisasi via WhatsApp", "name": "WA-Gateway-Contoh", "storage_country": "tidak diketahui", "has_agreement": false}],
+ "whatsapp_reminders": true, "marketing_messages": false, "cctv": true, "child_patients": true, "national_insurance": true,
+ "data_contact": "dokter penanggung jawab"}

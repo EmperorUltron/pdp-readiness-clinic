@@ -1,0 +1,6 @@
+{"clinic_name": "Klinik Contoh Sehat (fiktif)", "city": "Kota Contoh", "clinic_type": "klinik pratama", "staff_count": 9, "branches": 0,
+ "services": ["umum", "gigi", "laboratorium sederhana"],
+ "vendors": [{"role": "aplikasi rekam medis elektronik", "name": "RME-Contoh", "storage_country": "Indonesia", "has_agreement": false},
+             {"role": "laboratorium rujukan", "name": "Lab Contoh", "storage_country": "Indonesia", "has_agreement": false}],
+ "whatsapp_reminders": true, "marketing_messages": false, "cctv": true, "child_patients": true, "national_insurance": true,
+ "data_contact": "belum ditunjuk"}
