@@ -1,0 +1,8 @@
+{
+  "name": "pdp-readiness-clinic",
+  "version": "1.0.0",
+  "description": "Weighted readiness check for Indonesia's PP 33/2026 personal data protection rules, built for small clinics.",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "license": "MIT"
+}

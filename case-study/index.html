@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDP readiness case study</title>
+<meta name="claude:search" content="A one-page product case study about building a data-protection readiness check for small Indonesian clinics. It walks through opportunity research, regulation analysis, a weighted quiz, email deliverability and a planned AI drafting pipeline. Teal and white layout with a sample score card, step rows and key figures, like a portfolio project page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1614);--ink:light-dark(#14211f,#e6efed);--muted:light-dark(#55625f,#9fb1ad);--line:light-dark(#dfe7e5,#22322f);--teal:#0f766e;--band:light-dark(#0f766e,#0c3f3b);--soft:light-dark(#e8f4f2,#12302c);--card:light-dark(#ffffff,#102421);--amber:light-dark(#b45309,#f0a35b);--red:light-dark(#b42318,#f07a6e);--green:light-dark(#15803d,#5fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+a{color:inherit}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 18px;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 18px;font-weight:800}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 14px;max-width:68ch}
+.muted{color:var(--muted)}.small{font-size:13.5px}
+header{background:var(--band);color:#fff}
+header .muted{color:#cfe8e4}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.status{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;border-radius:999px;padding:4px 12px;font-size:14px;margin-bottom:16px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid #ffffffaa}
+.links a:first-child{background:#fff;color:#0f766e;border-color:#fff}
+.links a:focus-visible,.foot a:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.card{background:#fff;color:#14211f;border-radius:16px;padding:24px;box-shadow:0 24px 48px #00000033}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.score{font-size:64px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.score small{font-size:20px;color:#55625f;font-weight:600}
+.pill{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;background:#fdf3e7;color:#b45309}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center;margin-top:12px;font-size:14px}
+.bar{grid-column:1/-1;height:8px;background:#e8eeed;border-radius:4px;overflow:hidden;margin-top:-4px}
+.bar i{display:block;height:100%;border-radius:4px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.fix{margin-top:16px;padding-top:14px;border-top:1px solid #e3e9e8;font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.figs div{background:var(--bg);padding:20px}
+.figs strong{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .figs strong{color:#5fd0c3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .figs strong{color:#5fd0c3}}
+.soft{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;margin-bottom:10px}
+.steps p{font-size:15px;margin:0}
+ol.steps,ul{padding:0;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.dec li{list-style:none;padding:14px 0;border-top:1px solid var(--line)}
+.dec li:first-child{border-top:0;padding-top:0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 16px}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14.5px;font-weight:600}
+.flow em{font-style:normal;color:var(--muted)}
+.flow .ai{border-color:var(--teal)}
+.pending{border:2px dashed var(--line);border-radius:14px;padding:22px}
+.foot{background:var(--band);color:#fff}
+.foot a{color:#fff}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="in hero">
+    <div>
+      <span class="status">Case study · in validation since Dec 2026</span>
+      <h1>A data-protection readiness check for small Indonesian clinics</h1>
+      <p class="muted">Indonesia's PP 33/2026 takes effect on 16 January 2027. Clinics hold health data, the highest-risk category, yet law firms only serve large companies. I researched the opportunity, read the regulation at the source, and shipped a free readiness quiz plus a six-document compliance pack, solo and for under US$10 in cash.</p>
+      <div class="links">
+        <a href="https://daffaadsya.com">Live tool</a>
+        <a href="https://github.com/EmperorUltron/pdp-readiness-clinic">Code on GitHub</a>
+      </div>
+    </div>
+    <div class="card" aria-label="Example quiz result">
+      <div class="top"><span class="score">59<small> / 100</small></span><span class="pill">Partly ready</span></div>
+      <div id="areas"></div>
+      <div class="fix"><strong>Top fix:</strong> run a Data Protection Impact Assessment for health data (mandatory, Art. 120).</div>
+      <p class="small" style="color:#55625f;margin:10px 0 0">Example result for a fictional clinic</p>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="in">
+    <h2>What the project produced</h2>
+    <div class="figs" id="figs"></div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="in">
+    <h2>From idea to a live product in five steps</h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in two">
+    <div>
+      <h2>Decisions that shaped it</h2>
+      <ul class="dec" id="dec"></ul>
+    </div>
+    <div>
+      <h2>Where AI fits, now and next</h2>
+      <p>Today an LLM agent drafts research, cross-checks secondary sources and fills templates. I verify every legal citation by hand against the primary text before anything reaches a clinic.</p>
+      <p><strong>Next build:</strong> a retrieval-grounded drafting pipeline that turns the intake form into cited drafts and validates each citation before human review.</p>
+      <div class="flow"><span>Intake form</span><em>→</em><span class="ai">Retrieve articles + clauses</span><em>→</em><span class="ai">LLM drafts with citations</span><em>→</em><span class="ai">Citation check</span><em>→</em><span>Human review</span></div>
+      <p class="muted">Planned metrics: citation accuracy on a labelled set of fictional clinics, and reviewer edits per section.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="in two">
+    <div>
+      <h2>Results</h2>
+      <div class="pending">
+        <p><strong>Checkpoint: 8 January 2027.</strong> Outreach to clinics began on 14 December 2026. This section will report emails sent, reply rate, quiz completions and paid clients, including if the hypothesis fails.</p>
+        <p class="muted" style="margin:0">No client results are claimed here yet.</p>
+      </div>
+    </div>
+    <div>
+      <h2>Skills shown</h2>
+      <p>Market research with weighted scoring · reading and applying primary legal text · product scoping under a hard budget · front-end build with tested scoring logic · email infrastructure (SPF, DKIM, DMARC) · compliance documentation · LLM-assisted workflows with human verification.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="in">
+    <p style="margin:0"><strong>M Daffa Adsya Alfawazi</strong> · Information Systems student heading toward Applied AI Engineering · daffa@daffaadsya.com · <a href="https://daffaadsya.com">daffaadsya.com</a></p>
+    <p class="small" style="margin:8px 0 0;color:#cfe8e4">Administrative help, not legal advice. No clinic names or contact data are shown in this case study.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const areas=[["Lawful basis & consent",71],["Data inventory (RoPA)",43],["Security & access",83],["Vendors & third parties",50],["Incidents & patient rights",50]];
+  const col=v=>v>=80?"#15803d":v>=50?"#b45309":"#b42318";
+  document.getElementById("areas").innerHTML=areas.map(([n,v])=>`<div class="row"><span>${n}</span><b>${v}</b><div class="bar"><i style="width:${v}%;background:${col(v)}"></i></div></div>`).join("");
+
+  const figs=[["8 → 1","business ideas scored on a weighted rubric with hard gates"],["220 KB","of primary regulation text read; 2 secondary-source errors corrected"],["15 · 5","quiz questions across five areas, weighted by regulatory impact"],["9.6/10","mail-tester score on a brand-new domain"],["6 + 1","compliance documents plus a one-page owner summary"],["8","unit tests on the scoring logic"],["0","quiz answers stored on any server"],["< US$10","cash spent: one .com domain"]];
+  document.getElementById("figs").innerHTML=figs.map(([a,b])=>`<div><strong>${a}</strong><span class="muted">${b}</span></div>`).join("");
+
+  const steps=[["Pick the problem","Scanned regulation-driven document problems and scored 8 candidates. Durability and capital were hard gates."],["Read the law","Verified every claim against the full PP 33/2026 text. Corrected the DPO and DPIA facts that summaries got wrong."],["Ship the quiz","Single-file site, 15 weighted questions, instant report and print-to-PDF. Runs entirely in the browser."],["Make email land","Domain mailbox, SPF, DKIM, DMARC, a blocklist fix and a four-day warm-up before any cold email."],["Package the service","Six templates mapped to articles, intake form, proposal, meeting kit and a documented legitimate-interest basis for outreach."]];
+  document.getElementById("steps").innerHTML=steps.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join("");
+
+  const dec=[["Validate before automating","A quiz costs almost nothing; an AI pipeline is worth building only once clinics pay."],["“Don’t know” scores zero","An undocumented control cannot be proven, so it counts as a gap and is labelled as such."],["Trust over fear","The supervisory agency did not exist yet, so the pitch is patient trust and proof of compliance, not fines."],["Privacy by design","Quiz answers never leave the device. For a privacy product, that promise is part of the pitch."],["Honest limits","Administrative help, not legal advice. Uncertain obligations are shown as uncertain."]];
+  document.getElementById("dec").innerHTML=dec.map(([t,d])=>`<li><h3>${t}</h3><p class="muted" style="margin:0">${d}</p></li>`).join("");
+}
+</script>
+</body>
+</html>

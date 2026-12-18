@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDP Readiness Check: demo</title>
+<style>
+  :root{--accent:#0f766e;--line:#e2e8f0;--muted:#64748b;--bad:#b91c1c;--warn:#b45309;--good:#15803d}
+  *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#0f172a;background:#f8fafc}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+  h1{font-size:28px;margin:8px 0}.note{color:var(--muted);font-size:14px}
+  .area{margin:28px 0 8px;color:var(--accent);font-weight:700}
+  fieldset{border:1px solid var(--line);background:#fff;border-radius:10px;padding:14px 16px;margin:0 0 10px}
+  fieldset.missing{border-color:var(--bad)}legend{float:left;width:100%;padding:0;margin-bottom:10px}
+  .opts{clear:both;display:flex;gap:16px;flex-wrap:wrap}.opts label{display:flex;gap:6px;align-items:center;min-height:40px;cursor:pointer}
+  button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:14px 22px;font-size:16px;font-weight:600;cursor:pointer;margin-top:12px}
+  #report{display:none;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+  .score{font-size:52px;font-weight:700;font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse}td{padding:8px 0;border-top:1px solid var(--line)}td:last-child{text-align:right;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="note">Portfolio demo · English translation of the live Indonesian tool at <a href="https://daffaadsya.com">daffaadsya.com</a>. Answers stay in your browser.</p>
+  <h1>Is your clinic ready for PP 33/2026?</h1>
+  <p>15 questions, 5 areas, weighted by regulatory impact. "Don't know" counts as not ready.</p>
+  <form id="quiz"></form>
+  <button id="see" type="button">See my score</button>
+  <p id="hint" class="note"></p>
+  <section id="report" aria-live="polite">
+    <div><span class="score" id="total"></span> / 100 · <strong id="lvl"></strong></div>
+    <table id="areas"></table>
+    <h3>Top priorities</h3><ol id="gaps"></ol>
+    <p class="note">Administrative self-check, not legal advice.</p>
+  </section>
+</div>
+<script type="module">
+import { AREAS, computeScore, level } from "../src/scoring.js";
+const quiz = document.getElementById("quiz");
+let n = 0;
+quiz.innerHTML = AREAS.map((a, ai) => `<div class="area">${ai + 1}. ${a.name}</div>` + a.qs.map((q, qi) =>
+  `<fieldset id="f${ai}_${qi}"><legend>${++n}. ${q.t}</legend><div class="opts">` +
+  [["ya","Yes"],["tidak","No"],["tidaktahu","Don't know"]].map(([v,l]) =>
+    `<label><input type="radio" name="q${ai}_${qi}" value="${v}">${l}</label>`).join("") + `</div></fieldset>`).join("")).join("");
+const read = () => AREAS.map((a, ai) => a.qs.map((_, qi) => quiz.querySelector(`input[name="q${ai}_${qi}"]:checked`)?.value ?? null));
+quiz.addEventListener("change", e => e.target.closest("fieldset")?.classList.remove("missing"));
+document.getElementById("see").addEventListener("click", () => {
+  const ans = read(), r = computeScore(ans);
+  if (!r) {
+    ans.forEach((row, ai) => row.forEach((v, qi) => { if (!v) document.getElementById(`f${ai}_${qi}`).classList.add("missing"); }));
+    document.getElementById("hint").textContent = "Answer every question to see the score (missing ones are outlined).";
+    return;
+  }
+  document.getElementById("hint").textContent = "";
+  document.getElementById("total").textContent = r.total;
+  document.getElementById("lvl").textContent = level(r.total);
+  document.getElementById("areas").innerHTML = AREAS.map((a, i) => `<tr><td>${a.name}</td><td>${r.areaScores[i]}</td></tr>`).join("");
+  document.getElementById("gaps").innerHTML = r.gaps.map(g => `<li><strong>${g.area}.</strong> ${g.fix}${g.unknown ? " (answered “don't know”)" : ""}</li>`).join("") || "<li>No gaps. Make sure each control is documented in writing.</li>";
+  const rep = document.getElementById("report"); rep.style.display = "block"; rep.scrollIntoView({ behavior: "smooth" });
+});
+</script>
+</body>
+</html>
