@@ -50,5 +50,5 @@ cd pipeline && pip install -e ".[dev]" && pytest   # 16 tests for the AI pipelin
 _To be filled after 8 Jan 2027: emails sent, reply rate, quiz completions, paid clients, and what I would change._
 
 ---
-Built by **M Daffa Adsya Alfawazi**, Information Systems student heading toward Applied AI Engineering. Contact: daffa@daffaadsya.com
+Built by **M Daffa Adsya Alfawazi**, Independent Applied AI Engineer and Information Systems student. Contact: daffa@daffaadsya.com
 Code: MIT. Document templates are not included.
